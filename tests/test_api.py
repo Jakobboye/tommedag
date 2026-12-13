@@ -88,7 +88,7 @@ def test_client_search_and_calendar_requests(api):
             self.requests.append((url, params, headers))
             if url == api.PAGE_URL:
                 return page(api)
-            if url == api.SEARCH_URL:
+            if url == api.SEARCH_URL and params and "searchString" in params:
                 return address_response()
             server = params["server"]
             if server == api.CAPABILITIES_URL:
@@ -121,6 +121,38 @@ def test_unexpected_discovery_host_is_rejected(api):
     address = api.Address("3218", "1", "Street", "1", "Street 1")
     with pytest.raises(api.FolloRenError, match="Unexpected collection service URL"):
         asyncio.run(Client(None).collections(address, date(2026, 12, 13)))
+
+
+def test_http_requests_include_safe_headers_and_preserve_api_headers(api):
+    class Response:
+        status = 200
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        def raise_for_status(self):
+            pass
+
+        async def text(self):
+            return "ok"
+
+    class Session:
+        def __init__(self):
+            self.request = None
+
+        def get(self, *args, **kwargs):
+            self.request = (args, kwargs)
+            return Response()
+
+    session = Session()
+    assert asyncio.run(api.FolloRenClient(session)._get(api.PAGE_URL, headers={"Kommunenr": "3218"}, json_response=False)) == "ok"
+    headers = session.request[1]["headers"]
+    assert headers["User-Agent"] == "Mozilla/5.0"
+    assert headers["Accept"]
+    assert headers["Kommunenr"] == "3218"
 
 
 def test_http_errors_and_redirects_are_reported(api):

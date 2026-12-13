@@ -13,10 +13,7 @@ from urllib.parse import urlencode, urlsplit
 from aiohttp import ClientError, ClientSession, ClientTimeout
 
 PAGE_URL = "https://folloren.no/hjemme/nar-blir-avfallet-tomt/"
-SEARCH_URL = (
-    "https://services.webatlas.no/GISLINE.Web.Services.Search.SOLR3.0/"
-    "Service.svc/json/addressWeighted"
-)
+SEARCH_URL = "https://norkartrenovasjon.azurewebsites.net/proxyserver.ashx"
 PROXY_URL = "https://norkartrenovasjon.azurewebsites.net/proxyserver.ashx"
 CAPABILITIES_URL = (
     "https://www.webatlas.no/wacloud/servicerepository/"
@@ -24,6 +21,10 @@ CAPABILITIES_URL = (
 )
 API_URL = "https://komteksky.norkart.no/MinRenovasjon.Api"
 TIMEOUT = ClientTimeout(total=30)
+REQUEST_HEADERS = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
 
 
 class FolloRenError(Exception):
@@ -182,8 +183,9 @@ class FolloRenClient:
         json_response: bool = True,
     ) -> object:
         try:
+            request_headers = {**REQUEST_HEADERS, **(headers or {})}
             async with self._session.get(
-                url, params=params, headers=headers, timeout=TIMEOUT, allow_redirects=False
+                url, params=params, headers=request_headers, timeout=TIMEOUT, allow_redirects=False
             ) as response:
                 response.raise_for_status()
                 if 300 <= response.status < 400:
