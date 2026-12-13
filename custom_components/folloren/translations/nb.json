@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Finn adressen din",
+        "description": "Søk etter en adresse hos Follo Ren. Søket sendes til Webatlas.",
+        "data": {"address": "Adresse"}
+      },
+      "select": {
+        "title": "Velg adressen din",
+        "data": {"address": "Adresse"}
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke hente data fra renovasjonstjenesten. Prøv igjen senere.",
+      "no_results": "Fant ingen adresser. Prøv et annet søk.",
+      "no_collections": "Fant ingen tømmedatoer for denne adressen."
+    },
+    "abort": {"already_configured": "Denne adressen er allerede lagt til."}
+  },
+  "entity": {"calendar": {"collections": {"name": "Tømmekalender"}}}
+}

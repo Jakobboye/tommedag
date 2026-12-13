@@ -1,0 +1,12 @@
+{
+  "domain": "folloren",
+  "name": "Follo Ren",
+  "codeowners": ["@Jakobboye"],
+  "config_flow": true,
+  "documentation": "https://github.com/Jakobboye/tommedag",
+  "issue_tracker": "https://github.com/Jakobboye/tommedag/issues",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

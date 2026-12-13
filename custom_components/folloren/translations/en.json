@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Find your address",
+        "description": "Search for an address served by Follo Ren. The search is sent to Webatlas.",
+        "data": {"address": "Address"}
+      },
+      "select": {
+        "title": "Select your address",
+        "data": {"address": "Address"}
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not retrieve data from the collection service. Try again later.",
+      "no_results": "No addresses found. Try a different search.",
+      "no_collections": "No collection dates were found for this address."
+    },
+    "abort": {"already_configured": "This address is already configured."}
+  },
+  "entity": {"calendar": {"collections": {"name": "Collection calendar"}}}
+}
