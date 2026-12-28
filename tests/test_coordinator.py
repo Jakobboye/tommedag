@@ -1,13 +1,21 @@
 """Verify that coordinator failures are propagated to Home Assistant."""
 
 import asyncio
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import importlib.util
 from pathlib import Path
 import sys
 import types
 
 import pytest
+
+
+def test_scheduled_refresh_is_daily():
+    path = Path(__file__).parents[1] / "custom_components" / "folloren" / "const.py"
+    spec = importlib.util.spec_from_file_location("folloren_const", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.UPDATE_INTERVAL == timedelta(days=1)
 
 
 @pytest.fixture

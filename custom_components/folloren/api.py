@@ -13,8 +13,9 @@ from urllib.parse import urlencode, urlsplit
 from aiohttp import ClientError, ClientSession, ClientTimeout
 
 PAGE_URL = "https://folloren.no/hjemme/nar-blir-avfallet-tomt/"
-SEARCH_URL = "https://norkartrenovasjon.azurewebsites.net/proxyserver.ashx"
-PROXY_URL = "https://norkartrenovasjon.azurewebsites.net/proxyserver.ashx"
+SITE_PROXY_URL = "https://norkartrenovasjon.azurewebsites.net/proxyserver.ashx"
+PROXY_URL = "https://minrenovasjonweb.api.nkprod.no/edge/proxyserver.ashx"
+SEARCH_URL = PROXY_URL
 CAPABILITIES_URL = (
     "https://www.webatlas.no/wacloud/servicerepository/"
     "CatalogueService.svc/json/GetAppServices?AppId=MobilOS-NorkartRenovasjon"
@@ -91,7 +92,7 @@ def parse_site_config(html: str) -> SiteConfig:
             )
             or not isinstance(key, str)
             or not key
-            or proxy != PROXY_URL + "?server="
+            or proxy not in (SITE_PROXY_URL + "?server=", PROXY_URL + "?server=")
             or capabilities != CAPABILITIES_URL
         ):
             raise ValueError("Unexpected configuration")

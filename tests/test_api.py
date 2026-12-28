@@ -12,7 +12,7 @@ def page(api):
     settings = {
         "municipalities": ["3218", "3212"],
         "appKey": "test-key",
-        "proxyUrl": api.PROXY_URL + "?server=",
+        "proxyUrl": api.SITE_PROXY_URL + "?server=",
         "capabilitiesUrl": api.CAPABILITIES_URL,
     }
     return "var norkart_renovation = " + json.dumps(settings) + ";"
@@ -35,6 +35,9 @@ def address_response(name="Kveldroveien", house="4"):
 def test_config_and_address_parsing(api):
     config = api.parse_site_config(page(api))
     assert config.municipalities == ("3218", "3212")
+    assert api.parse_site_config(
+        page(api).replace(api.SITE_PROXY_URL, api.PROXY_URL)
+    ) == config
     address = api.parse_addresses(address_response())[0]
     assert address.label == "Kveldroveien 4, Ås"
     assert address.unique_id == "3218-321803037-4"
@@ -43,7 +46,7 @@ def test_config_and_address_parsing(api):
 
 def test_untrusted_or_changed_configuration_is_rejected(api):
     with pytest.raises(api.FolloRenError):
-        api.parse_site_config(page(api).replace(api.PROXY_URL, "https://example.com"))
+        api.parse_site_config(page(api).replace(api.SITE_PROXY_URL, "https://example.com"))
     with pytest.raises(api.FolloRenError):
         api.parse_site_config("missing config")
     with pytest.raises(api.FolloRenError):
@@ -104,6 +107,11 @@ def test_client_search_and_calendar_requests(api):
         assert len(addresses) == 1
         data = await client.collections(addresses[0], date(2026, 8, 31))
         assert data[1].dates == (date(2026, 9, 10),)
+        proxy_requests = [item for item in client.requests if item[0] != api.PAGE_URL]
+        assert all(
+            item[0] == "https://minrenovasjonweb.api.nkprod.no/edge/proxyserver.ashx"
+            for item in proxy_requests
+        )
         requests = [item for item in client.requests if item[2]]
         assert len(requests) == 2
         assert all(item[2]["Kommunenr"] == "3218" for item in requests)

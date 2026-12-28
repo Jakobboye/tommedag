@@ -35,7 +35,7 @@ actions:
 
 Integrasjonen bruker samme offentlige oppslagsmåte som [Follo Rens nettside](https://folloren.no/hjemme/nar-blir-avfallet-tomt/): Webatlas for adressesøk og Norkarts Min Renovasjon via nettstedets proxy for tømmedatoer. Adressesøket og den valgte adressen sendes til disse eksterne tjenestene. Løsningen er ikke tilknyttet Follo Ren eller Norkart og er avhengig av et grensesnitt uten kjent stabilitetsgaranti. Bruk er underlagt tjenestenes vilkår.
 
-Alle avfallstyper som returneres for adressen vises, også typer som nettsiden selv filtrerer bort. Data oppdateres hver sjette time. Kun datoer tjenesten faktisk returnerer vises; tilgjengelig fremtidshorisont kan variere. Ved feil blir entitetene utilgjengelige, slik at gamle datoer ikke fremstår som oppdaterte. Selv ved normal drift er dette ikke en garanti for at et varsel blir sendt eller at leverandørens plan ikke endres.
+Alle avfallstyper som returneres for adressen vises, også typer som nettsiden selv filtrerer bort. Planlagt oppdatering skjer én gang per døgn per adresse. Oppsett, omstart, manuell oppdatering og nye forsøk ved feil kan føre til flere oppslag. Oppsett validerer først adressen og henter deretter data på nytt når integrasjonen starter. Adressesøk utføres separat. Hvert oppslag kan bestå av flere HTTP-forespørsler. Kun datoer tjenesten faktisk returnerer vises; tilgjengelig fremtidshorisont kan variere. Ved feil blir entitetene utilgjengelige, slik at gamle datoer ikke fremstår som oppdaterte. Selv ved normal drift er dette ikke en garanti for at et varsel blir sendt eller at leverandørens plan ikke endres.
 
 ## Utvikling
 

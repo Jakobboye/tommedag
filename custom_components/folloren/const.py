@@ -3,5 +3,5 @@
 from datetime import timedelta
 
 DOMAIN = "folloren"
-UPDATE_INTERVAL = timedelta(hours=6)
+UPDATE_INTERVAL = timedelta(days=1)
 
